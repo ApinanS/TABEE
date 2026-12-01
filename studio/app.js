@@ -150,7 +150,7 @@ function programView(p,tab){const o='p:'+p.id,ed=editable(p),dis=!ed,c=p.contact
   if(tab==='submit'){const miss=missing(p);
     body=(p.status==='more'&&p.screen?`<div class="card"><h2>คณะกลั่นกรองขอเอกสารเพิ่มเติม</h2><p class="small">${raw(p.screen.reason||'')}</p><ol class="plain">${(p.screen.requests||[]).map(r=>`<li>${raw(r)}</li>`).join('')}</ol>
        <p class="small muted">แนบเอกสารเพิ่มเติมในช่องด้านล่าง แล้วกด "ส่งเอกสารเพิ่มเติม"</p>${can('inst')?`<div class="row"><button class="btn pri" data-act="resubmit" data-id="${p.id}">ส่งเอกสารเพิ่มเติม</button></div>`:''}</div>`:'')+
-    (p.receipt?`<span class="note ok">ยื่นคำขอแล้ว เลขรับ <b class="mono">${esc(p.receipt)}</b> เมื่อ ${fmtDT(p.submittedAt)} เอกสารถูกล็อก แก้ไขได้เมื่อ TABEE ส่งกลับให้แก้เท่านั้น</span>`:'')+
+    (p.receipt?`<span class="note ok">ยื่นคำขอแล้ว เลขรับ <b class="mono">${esc(p.receipt)}</b>${p.submittedAt?` เมื่อ ${fmtDT(p.submittedAt)}`:''} เอกสารถูกล็อก แก้ไขได้เมื่อ TABEE ส่งกลับให้แก้เท่านั้น</span>`:'')+
     `<div class="card"><h2>คำขอ</h2><div class="grid2">${field('ประเภทคำขอ',sel(o,'reqType',p.reqType,REQTYPE,dis,1))}${field('รอบการรับรอง (พ.ศ.)',inp(o,'cycle',p.cycle,dis,'number'))}</div>
       <h3>คุณสมบัติก่อนยื่น ${trackTag(p.track)}</h3>${ELIG[p.track].map((e,i)=>`<label class="ck"><input type="checkbox" data-o="${o}" data-b="elig.${i}" data-r="1"${p.elig[i]?' checked':''}${dis?' disabled':''}><span>${esc(e)}</span></label>`).join('')}</div>
     <div class="card"><h2>SER และเอกสารแนบ</h2><p class="small muted">รับไฟล์ Word, PDF, Excel และข้อความ ควรใช้ไฟล์ Word ของ SER ถ้ามี เพราะ PDF ที่เป็นภาพสแกนดึงข้อความไม่ได้ ไฟล์อยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น</p>
