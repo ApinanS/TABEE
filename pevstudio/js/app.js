@@ -1190,7 +1190,11 @@ A.sample=async function(d){const s=SAMPLE_LIST.find(x=>x.key===d.k);if(!s)return
 const ED=typeof PEV_EDITION!=='undefined'?PEV_EDITION:'instructor';
 const CASES=(typeof SAMPLES!=='undefined'?SAMPLES:[]).filter(s=>ED==='instructor'||s.key==='mt');
 const VIDEO='media/pev-studio-tutorial.mp4';
-const CHAPTERS=[[0,'เริ่มต้นและภาพรวม'],[14,'ข้อมูลหลักสูตรและคณะผู้ตรวจ · นำเข้า SER'],[49,'Auto Check'],[69,'Pre-visit 1 · ประเมินหลายคน · เลือก action'],[107,'ขอเอกสารเพิ่มเติม'],[119,'Pre-visit 2 · เปรียบเทียบรอบ'],[143,'แผนตรวจเยี่ยม · นัดตรวจเยี่ยม'],[166,'แนวคำถามสัมภาษณ์รายช่วง · เลือกตามประเด็น'],[198,'Visit Day 1 · บันทึกคำตอบ · ลงผลรายข้อ'],[235,'Visit Day 2 · Exit Statement'],[264,'FFR · คำชี้แจง · ร่างรายงาน'],[298,'คณะกรรมการกลั่นกรอง'],[305,'Decision Meeting'],[317,'รายงานผล · แจ้งผล · ปฏิทิน · สร้างเอกสาร']];
+const CHAPTERS_I=[[0,'เริ่มต้นและภาพรวม'],[14,'ข้อมูลหลักสูตรและคณะผู้ตรวจ · นำเข้า SER'],[49,'Auto Check'],[69,'Pre-visit 1 · ประเมินหลายคน · เลือก action'],[107,'ขอเอกสารเพิ่มเติม'],[119,'Pre-visit 2 · เปรียบเทียบรอบ'],[143,'แผนตรวจเยี่ยม · นัดตรวจเยี่ยม'],[166,'แนวคำถามสัมภาษณ์รายช่วง · เลือกตามประเด็น'],[198,'Visit Day 1 · บันทึกคำตอบ · ลงผลรายข้อ'],[235,'Visit Day 2 · Exit Statement'],[264,'FFR · คำชี้แจง · ร่างรายงาน'],[298,'คณะกรรมการกลั่นกรอง'],[305,'Decision Meeting'],[317,'รายงานผล · แจ้งผล · ปฏิทิน · สร้างเอกสาร']];
+const CHAPTERS_T=[[0,'เริ่มต้น · เปิดเคสฝึก MT'],[13,'ภาพรวม · ข้อมูลหลักสูตร · ปฏิทิน · เอกสาร SER'],[53,'Auto Check'],[72,'Pre-visit 1 · หลักฐานและที่มา'],[88,'ขอเอกสารเพิ่มเติม'],[96,'Pre-visit 2'],[104,'แผนตรวจเยี่ยม · นัดตรวจเยี่ยม'],[122,'แนวคำถามสัมภาษณ์รายช่วง'],[130,'Visit Day 1 · บันทึกคำตอบ · ลงผลรายข้อ'],[149,'Visit Day 2 · Exit Statement'],[164,'FFR · คำชี้แจง · ร่างรายงาน'],[189,'คณะกรรมการกลั่นกรอง'],[195,'Decision Meeting'],[203,'รายงานผล · แจ้งผล · เปรียบเทียบ · สร้างเอกสาร · Save']];
+const CHAPTERS=ED==='trainee'?CHAPTERS_T:CHAPTERS_I;
+const VLEN=ED==='trainee'?'4:06':'5:58';
+const VDESC=ED==='trainee'?['พาดูหน้าจอทีละขั้นด้วยเคสฝึก MT ในโหมดฝึก ตั้งแต่สร้างโครงการจนถึงแจ้งผลการรับรอง 4 นาที 6 วินาที วิดีโอไม่ลงผลประเมินแทน ไม่มีเสียงพากย์ อ่านคำบรรยายบนจอ','A screen tour of the MT practice case from setup to result notification, 4:06. No levels are entered for you; captions only.']:['ตัวอย่างหลักสูตรวิศวกรรมไฟฟ้า (หลักสูตรสมมติ) ตั้งแต่สร้างโครงการจนถึงแจ้งผลการรับรอง 5 นาที 58 วินาที ไม่มีเสียงพากย์ อ่านคำบรรยายบนจอ','Electrical Engineering sample from setup to result notification, 5:58, captions only.'];
 const caseOf=k=>CASES.find(s=>s.key===k);
 const docsOf=s=>(s?.docs||[]).filter(d=>ED==='instructor'||d.stage!=='manual');
 const fmtMMSS=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
@@ -1212,7 +1216,7 @@ function docList(k,withAdd){const s=caseOf(k);if(!s)return'';const inP=new Set((
 /* ----- tutorial video ----- */
 A.video=function(d){$('#modal').innerHTML=`<div class="mc vid"><div class="row" style="justify-content:space-between;align-items:center"><h2>${t('วีดีโอสอนการใช้งาน PEV Studio','PEV Studio tutorial')}</h2><button class="btn ghost" data-a="closeModal">${t('ปิด','Close')}</button></div>
   <video id="tutV" src="${VIDEO}" controls preload="metadata" playsinline></video>
-  <p class="small muted" style="margin:0">${t('ตัวอย่างหลักสูตรวิศวกรรมไฟฟ้า (หลักสูตรสมมติ) ตั้งแต่สร้างโครงการจนถึงแจ้งผลการรับรอง 5 นาที 58 วินาที ไม่มีเสียงพากย์ อ่านคำบรรยายบนจอ','Electrical Engineering sample from setup to result notification, 5:58, captions only.')}</p>
+  <p class="small muted" style="margin:0">${t(VDESC[0],VDESC[1])}</p>
   <div class="chs">${CHAPTERS.map(([s,l])=>`<button class="ch" data-a="vSeek" data-v="${s}"><span class="mono">${fmtMMSS(s)}</span>${esc(l)}</button>`).join('')}</div></div>`;$('#modal').classList.add('on');
   const v=$('#tutV');if(v&&d&&d.v)v.currentTime=+d.v};
 A.vSeek=function(d){const v=$('#tutV');if(v){v.currentTime=+d.v;v.play().catch(()=>{})}};
@@ -1220,7 +1224,7 @@ A.vSeek=function(d){const v=$('#tutV');if(v){v.currentTime=+d.v;v.play().catch((
 /* ----- landing: edition, video, cases ----- */
 renderLanding=function(){renderLanding6();const v=$('#view');if(!v)return;const demo=v.querySelector('[data-a=demo]');if(demo)demo.remove();
   const hero=v.querySelector('.wrap > .col');
-  if(hero){const b=document.createElement('div');b.className='edbar';b.innerHTML=`<span class="edt ${ED}">${ED==='trainee'?t('ฉบับผู้เข้ารับการอบรม','Trainee edition'):t('ฉบับวิทยากร','Instructor edition')}</span><button class="btn pri" data-a="video">${ic('gen')}${t('วีดีโอสอนการใช้งาน (5:58)','Tutorial video (5:58)')}</button>`;hero.appendChild(b)}
+  if(hero){const b=document.createElement('div');b.className='edbar';b.innerHTML=`<span class="edt ${ED}">${ED==='trainee'?t('ฉบับผู้เข้ารับการอบรม','Trainee edition'):t('ฉบับวิทยากร','Instructor edition')}</span><button class="btn pri" data-a="video">${ic('gen')}${t('วีดีโอสอนการใช้งาน ('+VLEN+')','Tutorial video ('+VLEN+')')}</button>`;hero.appendChild(b)}
   if(!CASES.length)return;const RES={full:'รับรอง',cond:'รับรองแบบมีเงื่อนไข',prov:'รับรองชั่วคราว',wait:'รอผลการปรับปรุงแก้ไข',no:'ไม่รับรอง'};
   const sec=document.createElement('section');sec.className='card col';sec.id='samples';
   sec.innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h2>${ED==='trainee'?t('เคสฝึกอบรม: วิศวกรรมวัสดุและโลหการ','Training case: Materials Engineering'):t('เคสจากชุดฝึกอบรม PEV','Cases from the PEV training kits')}</h2><span class="small muted">${t('หลักสูตรสมมติ · มหาวิทยาลัยเทคโนโลยีวนาธาร','Fictional programs · Wanathan University')}</span></div>
@@ -1252,7 +1256,7 @@ const vFiles9=VIEWS.files;VIEWS.files=function(){const h=vFiles9();const k=S.met
   return h+card};
 
 /* ----- tools view: video link ----- */
-const vTools9=VIEWS.tools;VIEWS.tools=function(){return`<section class="card row" style="justify-content:space-between;align-items:center"><span>${t('ดูขั้นตอนทั้งหมดในวีดีโอสอนการใช้งาน','See every step in the tutorial video')}</span><button class="btn" data-a="video">${t('เปิดวีดีโอ (5:58)','Open video (5:58)')}</button></section>`+vTools9()};
+const vTools9=VIEWS.tools;VIEWS.tools=function(){return`<section class="card row" style="justify-content:space-between;align-items:center"><span>${t('ดูขั้นตอนทั้งหมดในวีดีโอสอนการใช้งาน','See every step in the tutorial video')}</span><button class="btn" data-a="video">${t('เปิดวีดีโอ ('+VLEN+')','Open video ('+VLEN+')')}</button></section>`+vTools9()};
 
 /* ----- rev.7.1: landing rail (menu shows before a program is open) ----- */
 const LSTEP=(a,label,attrs='',cls='')=>`<button class="step ${cls}" data-a="${a}"${attrs}><i></i><span>${label}</span><b></b></button>`;
