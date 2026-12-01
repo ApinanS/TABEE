@@ -1129,7 +1129,7 @@ goChk(d){const g=revGap(d.k);if(g.noReason){toast(t('ยังมี ','')+g.noR
 cell(d){cell7({...d,v:viewOfStage(d.v)})},
 openItem(d){openItem7({...d,v:viewOfStage(d.v)})},
 genAll(){busy(t('กำลังสร้างเอกสารทุกฉบับ…','Building every document…'),async()=>{await lib(L_ZIP);const z=new JSZip();let i=1;const nn=()=>String(i++).padStart(2,'0')+' ';const dx=async k=>{const d=DOCS[k]();z.file(nn()+d.file+'.docx',await makeDocx(d.blocks))};
-  z.file(nn()+'PEV-Worksheet ETC.xlsx',await makeXlsx());for(const k of['req','appt','plan','qs','fact','screen'])await dx(k);
+  z.file(nn()+'PEV-Worksheet ETC.xlsx',await makeXlsx());for(const k of['req','appt','plan','qs','iq','fact','screen'])if(DOCS[k])await dx(k);
   z.file(nn()+'Program Decision.pptx',await makePptx());for(const k of['report','notify','cal'])await dx(k);
   await saveFile('เอกสาร TABEE ETC - '+fileBase()+'.zip',await z.generateAsync({type:'blob',compression:'DEFLATE'}))})}
 });

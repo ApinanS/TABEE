@@ -651,9 +651,9 @@ const R={
  {h:W('เอกสารของหลักสูตร IET','IET documents'),p:W('อ่านเล่ม SER ครบ 8 เกณฑ์ จดจุดที่สงสัยพร้อมเกณฑ์และตำแหน่ง อ่านใบระเบียนเทียบกับเกณฑ์สำเร็จการศึกษา และอ่านเอกสารตามแนวปฏิบัติ ETAC 3 ฉบับคู่กับเกณฑ์ข้อ 3 4 และ 5 ซองเอกสาร ช-1 ถึง ช-6 จะได้รับในวันอบรมหลังทีมส่งจดหมายขอเอกสาร','Read the whole SER and note doubts with criterion and location, check the transcripts against graduation rules, and read the three guideline documents with criteria 3, 4 and 5. Envelope documents ช-1 to ช-6 come on the day, after your request.'),files:[
   ['etc-files/IET/pdf/IET_SER_trainee.pdf',['เล่ม SER หลักสูตร IET ฉบับผู้อบรม','IET SER, trainee edition']],
   ['etc-files/IET/pdf/IET_transcripts.pdf',['ใบระเบียนผลการศึกษา 5 ราย','Five transcripts']],
-  ['etc-files/IET/pdf/IET_capstone_trainee.pdf',['รายงาน Outcome Score on Capstone (Guideline 3.1.3)','Capstone outcome score report (Guideline 3.1.3)']],
-  ['etc-files/IET/pdf/IET_sk_trainee.pdf',['การประเมินผลลัพธ์ตามแบบความรู้ SK (Guideline 3.1.2)','Outcome assessment by SK (Guideline 3.1.2)']],
-  ['etc-files/IET/pdf/IET_docroom_trainee.pdf',['บัญชีเอกสารห้องเอกสาร (Guideline 3.1.1)','Document room list (Guideline 3.1.1)']],
+  ['etc-files/IET/pdf/IET_capstone.pdf',['รายงาน Outcome Score on Capstone (Guideline 3.1.3)','Capstone outcome score report (Guideline 3.1.3)']],
+  ['etc-files/IET/pdf/IET_sk.pdf',['การประเมินผลลัพธ์ตามแบบความรู้ SK (Guideline 3.1.2)','Outcome assessment by SK (Guideline 3.1.2)']],
+  ['etc-files/IET/pdf/IET_docroom.pdf',['บัญชีเอกสารห้องเอกสาร (Guideline 3.1.1)','Document room list (Guideline 3.1.1)']],
   ['etc-files/IET/pdf/IET_SER_facilitator.pdf',['เล่ม SER ฉบับวิทยากร (มีเฉลย)','SER, facilitator edition (with key)'],1],
   ['etc-files/IET/pdf/IET_envelope.pdf',['ซองเอกสารเพิ่มเติม ช-1 ถึง ช-6','Envelope ช-1 to ช-6'],1],
   ['etc-files/IET/pdf/IET_rolecards.pdf',['บัตรบทบาท 12 บทบาท','Twelve role cards'],1]]},
