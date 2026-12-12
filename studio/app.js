@@ -150,7 +150,7 @@ function programView(p,tab){const o='p:'+p.id,ed=editable(p),dis=!ed,c=p.contact
   if(tab==='submit'){const miss=missing(p);
     body=(p.status==='more'&&p.screen?`<div class="card"><h2>คณะกลั่นกรองขอเอกสารเพิ่มเติม</h2><p class="small">${raw(p.screen.reason||'')}</p><ol class="plain">${(p.screen.requests||[]).map(r=>`<li>${raw(r)}</li>`).join('')}</ol>
        <p class="small muted">แนบเอกสารเพิ่มเติมในช่องด้านล่าง แล้วกด "ส่งเอกสารเพิ่มเติม"</p>${can('inst')?`<div class="row"><button class="btn pri" data-act="resubmit" data-id="${p.id}">ส่งเอกสารเพิ่มเติม</button></div>`:''}</div>`:'')+
-    (p.receipt?`<span class="note ok">ยื่นคำขอแล้ว เลขรับ <b class="mono">${esc(p.receipt)}</b>${p.submittedAt?` เมื่อ ${fmtDT(p.submittedAt)}`:''} เอกสารถูกล็อก แก้ไขได้เมื่อ TABEE ส่งกลับให้แก้เท่านั้น</span>`:'')+
+    (p.receipt?`<span class="note ok">ยื่นคำขอแล้ว เลขรับ <b class="mono">${esc(p.receipt)}</b>${p.submittedAt?` เมื่อ ${fmtDT(p.submittedAt)}`:''} ระบบล็อกเอกสารแล้ว แก้ไขได้เมื่อ TABEE ส่งกลับให้แก้เท่านั้น</span>`:'')+
     `<div class="card"><h2>คำขอ</h2><div class="grid2">${field('ประเภทคำขอ',sel(o,'reqType',p.reqType,REQTYPE,dis,1))}${field('รอบการรับรอง (พ.ศ.)',inp(o,'cycle',p.cycle,dis,'number'))}</div>
       <h3>คุณสมบัติก่อนยื่น ${trackTag(p.track)}</h3>${ELIG[p.track].map((e,i)=>`<label class="ck"><input type="checkbox" data-o="${o}" data-b="elig.${i}" data-r="1"${p.elig[i]?' checked':''}${dis?' disabled':''}><span>${esc(e)}</span></label>`).join('')}</div>
     <div class="card"><h2>SER และเอกสารแนบ</h2><p class="small muted">รับไฟล์ Word, PDF, Excel และข้อความ ควรใช้ไฟล์ Word ของ SER ถ้ามี เพราะ PDF ที่เป็นภาพสแกนดึงข้อความไม่ได้ ไฟล์อยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น</p>
@@ -346,7 +346,7 @@ VIEWS.pevstudio=()=>{const q=S.programs.filter(x=>x.status==='visit'),ed=can('ch
        <td><div class="seg">${LVO.map(l=>`<button class="r-${l}${r.crit[c]===l?' on':''}" data-act="res" data-id="${p.id}" data-c="${c}" data-v="${l}"${ed?'':' disabled'}>${l}</button>`).join('')}</div></td>
        <td><input type="text" data-o="p:${p.id}" data-b="result.notes.${c}" value="${esc((r.notes||{})[c]||'')}"${ed?'':' disabled'}></td></tr>`).join('')}</tbody></table></div>
      <div class="grid2">${field('ผลที่เสนอ',sel('p:'+p.id,'result.proposed',r.proposed||'',Object.assign({'':'เลือกผลที่เสนอ'},Object.fromEntries(Object.entries(OUTCOME).map(([k,v])=>[k,v.th]))),!ed,1))}</div>
-     ${r.proposed&&full&&!al.includes(r.proposed)?`<span class="note">ผลที่เสนอไม่เข้ากับผลรายเกณฑ์ (ระดับสูงสุดที่พบคือ ${LV[worst(r.crit)]}) เสนอได้แต่ต้องเขียนเหตุผล และจะถูกยกขึ้นใน Decision Meeting</span>`:''}
+     ${r.proposed&&full&&!al.includes(r.proposed)?`<span class="note">ผลที่เสนอไม่เข้ากับผลรายเกณฑ์ (ระดับสูงสุดที่พบคือ ${LV[worst(r.crit)]}) เสนอได้แต่ต้องเขียนเหตุผล และจะยกขึ้นพิจารณาใน Decision Meeting</span>`:''}
      ${ed?`<div class="row"><button class="btn pri" data-act="report" data-id="${p.id}"${full&&r.proposed?'':' disabled'}>ส่งผลให้คณะกลั่นกรองตรวจทาน</button>${full&&r.proposed?'':'<span class="small muted">ลงผลให้ครบ 8 เกณฑ์และเลือกผลที่เสนอก่อนส่ง</span>'}</div>`:''}</div>`}).join('')||'<span class="small muted">ไม่มีหลักสูตรที่อยู่ระหว่างตรวจประเมิน</span>'}</div>`}};
 
 /* ================= 5 ตรวจทานผล และ Decision Meeting ================= */
@@ -372,7 +372,7 @@ VIEWS.review=R=>{const p=prog(R.id);
 VIEWS.decision=()=>{const all=S.programs.filter(x=>x.result&&['reported','reviewed','decided'].includes(x.status)),ed=can('sub','staff');
   const ag=all.filter(x=>x.status==='reviewed');
   return{crumbs:[['home','หน้าหลัก'],['decision','Decision Meeting']],html:
-  head('ส่วนที่ 5 · ตัดสินผล','Decision Meeting','ผลของทุกหลักสูตรในรอบถูกพิจารณาพร้อมกัน ตารางความสม่ำเสมอแสดงระดับผลรายเกณฑ์ข้ามหลักสูตร จากนั้นที่ประชุมลงมติทีละหลักสูตร และบันทึกเหตุผลเมื่อมติต่างจากที่เสนอ')+
+  head('ส่วนที่ 5 · ตัดสินผล','Decision Meeting','ที่ประชุมพิจารณาผลของทุกหลักสูตรในรอบพร้อมกัน ตารางความสม่ำเสมอแสดงระดับผลรายเกณฑ์ข้ามหลักสูตร จากนั้นจึงลงมติทีละหลักสูตร และบันทึกเหตุผลเมื่อมติต่างจากที่เสนอ')+
   `<div class="card"><h2>ตารางความสม่ำเสมอ <span class="tag">${all.length} หลักสูตร</span></h2>${legend()}
    <div class="tw"><table class="t"><thead><tr><th>หลักสูตร</th><th>ประเภท</th>${[1,2,3,4,5,6,7,8].map(c=>`<th class="c" title="${CRIT[c]}">${c}</th>`).join('')}<th>ผลที่เสนอ</th><th>สถานะ</th></tr></thead><tbody>${all.map(x=>`<tr><td><b>${pname(x)}</b><div class="tiny muted">${esc(iname(x))}</div></td><td>${trackTag(x.track)}</td>${critRow(x)}<td class="small">${esc(OUTCOME[x.result.proposed].th)}${allowed(x.result.crit).includes(x.result.proposed)?'':' <span class="tag warn">นอกกฎ</span>'}</td><td>${x.decision?`<span class="tag ok">${esc(OUTCOME[x.decision.outcome].th)}</span>`:statusTag(x)}</td></tr>`).join('')}</tbody></table></div>
    <span class="tiny muted">เกณฑ์ 1 ${CRIT[1]} · 2 ${CRIT[2]} · 3 ${CRIT[3]} · 4 ${CRIT[4]} · 5 ${CRIT[5]} · 6 ${CRIT[6]} · 7 ${CRIT[7]} · 8 ${CRIT[8]}</span></div>
@@ -391,7 +391,7 @@ VIEWS.registry=()=>{const l=S.programs.filter(p=>p.decision&&['full','cond','pro
   head('หลังการรับรอง','ทะเบียนหลักสูตรที่ได้รับการรับรอง','รายการที่เผยแพร่สู่สาธารณะหลังมีมติ พร้อมระยะเวลาการรับรองและกำหนดส่ง Interim report ที่ระบบเตือนให้หลักสูตร')+
   `<div class="tw"><table class="t"><thead><tr><th>หลักสูตร</th><th>สถาบัน</th><th>ประเภท</th><th>ผลการรับรอง</th><th>ปีการศึกษาที่รับรอง</th><th>Interim report</th></tr></thead><tbody>${l.map(p=>`<tr><td><b>${esc(LANG==='en'&&p.nameEn||p.nameTh)}</b><div class="tiny muted">${LANG==='en'?raw(p.nameTh):esc(p.nameEn||'')}</div></td><td>${esc(iname(p))}</td><td>${trackTag(p.track)}</td><td><span class="tag ok">${esc(OUTCOME[p.decision.outcome].th)}</span></td><td class="n">${p.decision.from}–${p.decision.to}</td><td class="n">${p.decision.outcome==='full'?'ปีการศึกษา '+(p.decision.from+2):'ตามเงื่อนไข'}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">ยังไม่มีหลักสูตรในทะเบียน</td></tr>'}</tbody></table></div>`}};
 VIEWS.log=()=>({crumbs:[['home','หน้าหลัก'],['log','บันทึกการใช้งาน']],html:
-  head('ระบบกลาง','บันทึกการใช้งาน','ทุกการยื่น การลงผล และการแต่งตั้งถูกบันทึกว่าใครทำอะไรเมื่อใด เพื่อรองรับการตรวจย้อนและการอุทธรณ์')+
+  head('ระบบกลาง','บันทึกการใช้งาน','ระบบบันทึกทุกการยื่น การลงผล และการแต่งตั้งว่าใครทำอะไรเมื่อใด เพื่อรองรับการตรวจย้อนและการอุทธรณ์')+
   `<div class="tw"><table class="t"><thead><tr><th>เวลา</th><th>บทบาท</th><th>รายการ</th></tr></thead><tbody>${S.log.map(l=>`<tr><td class="n small">${fmtDT(l.t)}</td><td>${esc(l.role?ROLES.find(r=>r.k===l.role).th:l.who)}</td><td>${LANG==='en'&&l.en?esc(l.en):esc(l.msg)}</td></tr>`).join('')}</tbody></table></div>`});
 
 /* ================= events ================= */

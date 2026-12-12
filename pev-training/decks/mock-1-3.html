@@ -583,7 +583,7 @@ document.addEventListener('DOMContentLoaded', () => {
 const QUIZ_TEXT = {           /* translate these for a Thai deck (e.g. round:'รอบที่', finished:'เสร็จเมื่อ') */
   score: 'Quiz score', total: 'Total', round: 'Round', finished: 'finished',
   inProgress: 'in progress', unanswered: 'unanswered', partial: 'partial',
-  noAttempts: 'No finished round yet — answer every question, then press Reset to try again.',
+  noAttempts: 'No finished round yet. Answer every question, then press Reset to try again.',
   showing: 'showing the latest', of: 'of', rounds: 'rounds'
 };
 const Quiz = { score: 0, answered: 0, total: document.querySelectorAll('.quiz-q').length, groups: {}, attempts: [], logged: false };
@@ -769,7 +769,7 @@ const POLL_TEXT = {
   question:'Question',            /* 'คำถาม' */
   closed:'voting closed',         /* 'ปิดโหวตแล้ว' */
   waiting:'Connected. Waiting for the next question…',  /* 'เชื่อมต่อแล้ว รอคำถามจากอาจารย์…' */
-  keepOpen:'Keep this page open all class — no need to scan again.', /* 'เปิดหน้านี้ค้างไว้ได้ตลอดคาบ ไม่ต้องสแกนซ้ำ' */
+  keepOpen:'Keep this page open all class. You do not need to scan again.', /* 'เปิดหน้านี้ค้างไว้ได้ตลอดคาบ ไม่ต้องสแกนซ้ำ' */
   sent:'Answer sent:',            /* 'ส่งคำตอบแล้ว:' */
   canChange:'— you may change your mind until time runs out', /* '— เปลี่ยนใจได้จนกว่าจะหมดเวลา' */
   timeUp:'Time is up for this question. Wait for the next one.', /* 'หมดเวลาข้อนี้แล้ว รอข้อถัดไปได้เลย' */
